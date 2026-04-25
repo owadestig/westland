@@ -16,7 +16,7 @@ import {
 
 export default function WeatherPage() {
   const [historyDays, setHistoryDays] = useState(7)
-  const { data: current, isLoading } = useWeatherCurrent()
+  const { data: current } = useWeatherCurrent()
   const { data: history } = useWeatherHistory(historyDays)
 
   usePageTitle('Weather')
@@ -36,8 +36,6 @@ export default function WeatherPage() {
           </div>
         )}
       </div>
-
-      {isLoading && <p style={s.muted}>Loading...</p>}
 
       {current && (
         <>
@@ -76,6 +74,7 @@ export default function WeatherPage() {
             {[1, 7, 30].map(d => (
               <button
                 key={d}
+                className="wl-day-btn"
                 style={{ ...s.dayBtn, ...(historyDays === d ? s.dayBtnActive : {}) }}
                 onClick={() => setHistoryDays(d)}
               >
@@ -294,7 +293,7 @@ const s: Record<string, React.CSSProperties> = {
   currentMain: { display: 'flex', alignItems: 'center', gap: 14 },
   bigEmoji: { fontSize: 60, lineHeight: 1 },
   bigTempRow: { display: 'flex', alignItems: 'flex-start', gap: 3 },
-  bigTemp: { fontSize: 56, fontWeight: 700, color: '#111827', lineHeight: 1, letterSpacing: '-2px' },
+  bigTemp: { fontSize: 54, fontWeight: 700, color: '#111827', lineHeight: 1, letterSpacing: '-2px' },
   bigTempUnit: { fontSize: 22, fontWeight: 500, color: '#6b7280', marginTop: 8 },
   bigLabel: { fontSize: 15, color: '#6b7280', marginTop: 4 },
   statGrid: {

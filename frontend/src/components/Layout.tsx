@@ -104,7 +104,7 @@ export default function Layout({ children }: Props) {
         <div style={s.logoWrap}>
           <span style={s.logoText}>Westland</span>
           {isMobile && (
-            <button style={s.closeBtn} onClick={() => setSidebarOpen(false)} aria-label="Close menu">✕</button>
+            <button className="wl-btn-icon" style={s.closeBtn} onClick={() => setSidebarOpen(false)} aria-label="Close menu">✕</button>
           )}
         </div>
 
@@ -123,6 +123,7 @@ export default function Layout({ children }: Props) {
               <Link
                 key={item.path}
                 to={item.path}
+                className={`wl-nav-item${active ? ' wl-nav-active' : ''}`}
                 style={{ ...s.navItem, ...(active ? s.navActive : {}) }}
               >
                 <span style={{ ...s.navIcon, ...(active ? s.navIconActive : {}) }}>
@@ -142,7 +143,7 @@ export default function Layout({ children }: Props) {
             <span style={s.userName}>{user?.name}</span>
             <span style={s.userRole}>Home Owner</span>
           </div>
-          <button onClick={logout} style={s.logoutBtn} title="Log out">
+          <button onClick={logout} className="wl-btn-icon" style={s.logoutBtn} title="Log out">
             <IconLogOut />
           </button>
         </div>
@@ -152,7 +153,7 @@ export default function Layout({ children }: Props) {
         {/* Mobile top bar */}
         {isMobile && (
           <div style={s.mobileBar}>
-            <button style={s.menuBtn} onClick={() => setSidebarOpen(true)} aria-label="Open menu">
+            <button className="wl-btn-icon" style={s.menuBtn} onClick={() => setSidebarOpen(true)} aria-label="Open menu">
               <IconMenu />
             </button>
             <span style={s.mobileTitle}>Westland</span>

@@ -25,3 +25,126 @@
     z-index: 40;
   }
 }
+
+/* ── Interactive states ── */
+
+.wl-nav-item,
+.wl-btn-icon,
+.wl-link,
+.wl-btn-start,
+.wl-btn-pause,
+.wl-btn-park,
+.wl-day-btn,
+.wl-btn-google {
+  transition: background-color 120ms ease, color 120ms ease, border-color 120ms ease, box-shadow 160ms ease;
+}
+
+/* Sidebar nav items */
+.wl-nav-item:hover {
+  background: #f9fafb !important;
+  color: #111827 !important;
+}
+.wl-nav-item.wl-nav-active:hover {
+  background: #dcfce7 !important;
+}
+.wl-nav-item:focus-visible {
+  outline: 2px solid #16a34a;
+  outline-offset: 2px;
+}
+
+/* Icon buttons (logout, close, menu) */
+.wl-btn-icon:hover {
+  color: #374151 !important;
+  background: #f3f4f6 !important;
+  border-radius: 4px;
+}
+.wl-btn-icon:active {
+  color: #111827 !important;
+  background: #e5e7eb !important;
+}
+.wl-btn-icon:focus-visible {
+  outline: 2px solid #16a34a;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Details → and other nav-style links */
+.wl-link:hover {
+  text-decoration: underline !important;
+}
+.wl-link:focus-visible {
+  outline: 2px solid #16a34a;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Mower Start */
+.wl-btn-start:hover {
+  background: #dcfce7 !important;
+  border-color: #86efac !important;
+}
+.wl-btn-start:active {
+  background: #bbf7d0 !important;
+}
+.wl-btn-start:focus-visible {
+  outline: 2px solid #16a34a;
+  outline-offset: 2px;
+}
+
+/* Mower Pause */
+.wl-btn-pause:hover {
+  background: #ffedd5 !important;
+  border-color: #fdba74 !important;
+}
+.wl-btn-pause:active {
+  background: #fed7aa !important;
+}
+.wl-btn-pause:focus-visible {
+  outline: 2px solid #f97316;
+  outline-offset: 2px;
+}
+
+/* Mower Park */
+.wl-btn-park:hover {
+  background: #e5e7eb !important;
+  border-color: #d1d5db !important;
+}
+.wl-btn-park:active {
+  background: #d1d5db !important;
+}
+.wl-btn-park:focus-visible {
+  outline: 2px solid #9ca3af;
+  outline-offset: 2px;
+}
+
+.wl-btn-start:disabled,
+.wl-btn-pause:disabled,
+.wl-btn-park:disabled {
+  opacity: 0.35;
+  cursor: default;
+  pointer-events: none;
+}
+
+/* History day toggle */
+.wl-day-btn:hover {
+  color: #374151 !important;
+}
+.wl-day-btn:focus-visible {
+  outline: 2px solid #16a34a;
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* Google sign-in */
+.wl-btn-google:hover {
+  background: #f9fafb !important;
+  border-color: #d1d5db !important;
+}
+.wl-btn-google:active {
+  background: #f3f4f6 !important;
+}
+.wl-btn-google:focus-visible {
+  outline: 2px solid #16a34a;
+  outline-offset: 2px;
+  border-radius: 8px;
+}

@@ -51,6 +51,7 @@ export default function LawnmowerCard() {
           {(['Start', 'Pause', 'Park'] as MowerAction[]).map(action => (
             <button
               key={action}
+              className={`wl-btn-${action.toLowerCase()}`}
               style={{ ...s.controlBtn, ...CONTROL_STYLES[action] }}
               onClick={() => sendAction(action)}
               disabled={isPending}

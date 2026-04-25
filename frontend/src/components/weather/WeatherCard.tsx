@@ -16,8 +16,11 @@ export default function WeatherCard() {
       <div style={s.cardTop}>
         <span style={s.title}>Weather</span>
         <div style={s.topRight}>
-          <span style={s.updated}>{timeAgo(data.fetched_at)}</span>
-          <Link to="/devices/weather" style={s.detailLink}>Details →</Link>
+          <div style={s.updatedPill}>
+            <span style={s.updatedDot} />
+            Updated {timeAgo(data.fetched_at)}
+          </div>
+          <Link to="/devices/weather" className="wl-link" style={s.detailLink}>Details →</Link>
         </div>
       </div>
 
@@ -100,7 +103,13 @@ const s: Record<string, React.CSSProperties> = {
   },
   title: { fontSize: 15, fontWeight: 600, color: '#111827' },
   topRight: { display: 'flex', alignItems: 'center', gap: 16 },
-  updated: { fontSize: 11, color: '#9ca3af' },
+  updatedPill: {
+    display: 'flex', alignItems: 'center', gap: 5,
+    fontSize: 12, color: '#6b7280',
+    background: '#fff', border: '1px solid #e5e7eb',
+    borderRadius: 20, padding: '4px 10px',
+  },
+  updatedDot: { width: 6, height: 6, borderRadius: '50%', background: '#16a34a', flexShrink: 0 },
   detailLink: { fontSize: 13, color: '#16a34a', fontWeight: 500, textDecoration: 'none' },
   body: { display: 'flex', alignItems: 'center', gap: 40 },
   mainCol: { display: 'flex', alignItems: 'center', gap: 16, flexShrink: 0 },
