@@ -1,0 +1,40 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(docker-compose --version)",
+      "Bash(docker compose logs:*)",
+      "Bash(docker compose restart:*)",
+      "Bash(docker compose exec:*)",
+      "Bash(curl:*)",
+      "Bash(python3 -m json.tool)",
+      "WebFetch(domain:opendata.smhi.se)",
+      "WebFetch(domain:opendata-download-metfcst.smhi.se)",
+      "WebSearch",
+      "Bash(python3 -c \"import json,sys; d=json.load\\(sys.stdin\\); ts=d['timeSeries'][0]; print\\(json.dumps\\(ts, indent=2\\)\\)\")",
+      "Bash(npm run:*)",
+      "Bash(npx tsc:*)",
+      "Bash(./node_modules/.bin/tsc:*)",
+      "Bash(npm install:*)",
+      "Bash(node_modules/.bin/tsc:*)",
+      "Bash(node_modules/.bin/vite build:*)"
+    ]
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "for dir in ~/.agents/skills/*/; do [ -d \"$dir\" ] && ln -sfn \"$dir\" ~/.claude/skills/\"$(basename \"$dir\")\"; done 2>/dev/null || true"
+          }
+        ]
+      }
+    ]
+  },
+  "enabledPlugins": {
+    "agents-design-experience@buildwithclaude": true,
+    "frontend-design@claude-plugins-official": true,
+    "code-simplifier@claude-plugins-official": true
+  }
+}

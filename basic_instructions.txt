@@ -1,0 +1,14 @@
+I want to make a website where I have a good overview over my house.
+
+I want this to be easily extendable with new things. 
+
+The website should act as a dashboard for the things I have there.
+
+I want to first build the skeleton of the dashboard. I have things like a lawnmower and a watering system that I want to hook up (more things), but I first want to make sure I have a good extendable. I want recommendations on whether I should introduce a testing suite of some sort to test it. I also want recommendations on what languages this should be coded in. 
+
+Features:
+- Testing (possibly, recommend me some options)
+- Some level of logging
+- Easily extendable backend and frontend so more things can be added
+- 
+-  Give me more ideas for what I would want.  
